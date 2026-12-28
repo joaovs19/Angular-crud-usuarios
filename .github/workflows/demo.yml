@@ -28,8 +28,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:demo
-      # Permite abrir /home e /crud direto pelo link
-      - run: cp dist/crud-usuarios/browser/index.html dist/crud-usuarios/browser/404.html
+      # Permite abrir /home, /crud e /login direto pelo link, sem resposta 404
+      - working-directory: dist/crud-usuarios/browser
+        run: |
+          cp index.html 404.html
+          for rota in home crud login; do mkdir -p "$rota" && cp index.html "$rota/index.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/crud-usuarios/browser
