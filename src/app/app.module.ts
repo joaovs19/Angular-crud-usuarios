@@ -12,14 +12,11 @@ import { ButtonComponent } from './components/button/button.component';
 import { LoginComponent } from './pages/login/login.component';
 import { HomeComponent } from './pages/home/home.component';
 import { MenuComponent } from './components/menu/menu.component';
-import { AngularFireModule } from '@angular/fire/compat';
+import { FIREBASE_MODULES } from './firebase.providers';
 
 //ANGULAR MATERIAL
 import { MatIconModule } from '@angular/material/icon'
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
-import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
-import { getFirestore, provideFirestore } from '@angular/fire/firestore';
-import { environment } from '../environments/environment.development';
 import { CrudComponent } from './pages/crud/crud.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -59,12 +56,9 @@ import {MatSelectModule} from '@angular/material/select';
     MatPaginatorModule,
     MatDialogModule,
     MatSelectModule,
-    AngularFireModule.initializeApp(environment.firebaseConfig),
+    FIREBASE_MODULES,
   ],
-  providers: [
-    provideFirebaseApp(() => initializeApp({"projectId":"crud-usuarios-angular-cb3b1","appId":"1:465790462358:web:9a26f5d46303e811d955b7","storageBucket":"crud-usuarios-angular-cb3b1.appspot.com","apiKey":"AIzaSyCb2_rVtq72s1-cjA3kJc9viXS-ScI6S-g","authDomain":"crud-usuarios-angular-cb3b1.firebaseapp.com","messagingSenderId":"465790462358"})),
-    provideFirestore(() => getFirestore())
-  ],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

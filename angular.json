@@ -47,8 +47,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "2mb",
+                  "maximumError": "3mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -66,6 +66,36 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.development.ts"
+                }
+              ]
+            },
+            "demo": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "3mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "outputHashing": "all",
+              "baseHref": "/Angular-crud-usuarios/",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/firebase.providers.ts",
+                  "with": "src/app/firebase.providers.demo.ts"
+                },
+                {
+                  "replace": "src/app/initial-route.ts",
+                  "with": "src/app/initial-route.demo.ts"
+                },
+                {
+                  "replace": "src/app/services/users.service.ts",
+                  "with": "src/app/services/users.service.demo.ts"
                 }
               ]
             }

@@ -17,6 +17,7 @@
         <input matInput (keyup)="applyFilter($event)" placeholder="Digite sua busca" #input>
       </mat-form-field>
 
+      <div class="table-responsive">
       <table class="mat-elevation-z8" mat-table [dataSource]="dataSource" matSort>
 
         <ng-container matColumnDef="id">
@@ -72,6 +73,7 @@
           <td class="mat-cell no-data" colspan="4">Não foram encontrados resgistros: "{{input.value}}"</td>
         </tr>
       </table>
+      </div>
 
       <mat-paginator class="shadow-sm" [pageSizeOptions]="[3, 5, 7]" aria-label="Selecione página de usuários"></mat-paginator>
     </div>

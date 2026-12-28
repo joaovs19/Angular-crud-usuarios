@@ -1,5 +1,11 @@
 # CrudUsuarios
 
+Cadastro de usuários (CRUD) feito com Angular 17, Angular Material, Bootstrap 5 e Firebase.
+
+## Versão de demonstração
+
+`npm run build:demo` gera uma versão que abre sem login e não usa o Firebase. Os dados são fictícios e ficam só no navegador de quem visita. O workflow `demo.yml` publica essa versão no GitHub Pages a cada push na `main`.
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.9.
 
 ## Development server

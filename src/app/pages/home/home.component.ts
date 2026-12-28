@@ -10,7 +10,6 @@ export class HomeComponent {
   userName: string | null;
 
   ngOnInit() {
-    this.userName = sessionStorage.getItem('user');
-    console.log('userName:', this.userName);
+    this.userName = sessionStorage.getItem('user') || 'Visitante';
   }
 }
